@@ -57,7 +57,7 @@
   }
 
   /* ---------- Galerie photo ---------- */
-  const photos = (typeof PHOTOS !== "undefined" && Array.isArray(PHOTOS)) ? PHOTOS : [];
+  let photos = (typeof PHOTOS !== "undefined" && Array.isArray(PHOTOS)) ? PHOTOS : [];
   const cameraSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 
   function esc(s) {
@@ -664,29 +664,37 @@
 
   // Page galerie complète avec filtres
   const gallery = document.getElementById("gallery");
-  if (gallery) {
+  let galleryActive = "Toutes";
+  const drawGallery = () => {
+    if (!gallery) return;
     const filtersEl = document.getElementById("gallery-filters");
     const note = document.getElementById("gallery-note");
     const cats = ["Toutes", ...new Set(photos.map(p => p.categorie).filter(Boolean))];
-    let active = "Toutes";
-    const draw = () => renderGallery(gallery, active === "Toutes" ? photos : photos.filter(p => p.categorie === active));
-    if (photos.length && cats.length > 2) {
-      cats.forEach(c => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "filter" + (c === active ? " active" : "");
-        b.textContent = c;
-        b.addEventListener("click", () => {
-          active = c;
-          filtersEl.querySelectorAll(".filter").forEach(f => f.classList.toggle("active", f === b));
-          draw();
-        });
-        filtersEl.appendChild(b);
+    if (!cats.includes(galleryActive)) galleryActive = "Toutes";
+    if (filtersEl) {
+      filtersEl.innerHTML = "";
+      if (photos.length && cats.length > 2) cats.forEach(category => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "filter" + (category === galleryActive ? " active" : "");
+        button.textContent = category;
+        button.addEventListener("click", () => { galleryActive = category; drawGallery(); });
+        filtersEl.appendChild(button);
       });
     }
     if (note) note.hidden = photos.length > 0;
-    draw();
+    renderGallery(gallery, galleryActive === "Toutes" ? photos : photos.filter(p => p.categorie === galleryActive));
+  };
+  if (gallery) {
+    drawGallery();
   }
+
+  window.addEventListener("rmj-photos-updated", event => {
+    if (!Array.isArray(event.detail)) return;
+    photos = event.detail;
+    if (preview) renderGallery(preview, photos.filter(photo => photo.une), 6);
+    drawGallery();
+  });
 
   /* ---------- Formulaire d'adhésion (démo) ---------- */
   const form = document.getElementById("join-form");

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#073b63">
+<title>Administration photos – RMJ</title>
+<link rel="icon" href="assets/logo-rmj.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=20261121">
+<link rel="stylesheet" href="css/aube.css?v=20261121">
+<link rel="stylesheet" href="css/horizon.css?v=20261204-admin">
+</head>
+<body class="admin-page">
+<header class="admin-top"><a class="brand" href="index.html"><img src="assets/logo-rmj.jpg" alt=""><span class="brand-text"><strong>RMJ</strong><small>Administration des photos</small></span></a><a href="galerie.html">Retour au site ↗</a></header>
+<main class="admin-wrap">
+  <section class="admin-card" id="login-panel">
+    <p class="admin-eyebrow">Espace sécurisé</p><h1>Connexion administrateur</h1>
+    <p>Connectez-vous pour publier les photos des événements du RMJ.</p>
+    <form id="login-form" class="admin-form">
+      <label>Adresse e-mail<input name="email" type="email" autocomplete="username" required></label>
+      <label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="admin-button" type="submit">Se connecter</button>
+    </form>
+    <p class="admin-message" id="login-message" role="status"></p>
+    <p class="admin-setup">La connexion sera disponible après la configuration des variables privées dans Vercel.</p>
+  </section>
+
+  <section class="admin-card" id="editor-panel" hidden>
+    <div class="admin-title-row"><div><p class="admin-eyebrow">Espace RMJ</p><h1>Publier une photo</h1></div><button id="logout-button" class="admin-quiet" type="button">Déconnexion</button></div>
+    <p>Chaque photo est rangée dans la galerie par événement. Vous pouvez aussi la mettre en avant sur l’accueil.</p>
+    <form id="publish-form" class="admin-form">
+      <label>Photo<input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp" required><small>Une image à la fois. Elle sera optimisée automatiquement.</small></label>
+      <div id="photo-preview" class="admin-preview" hidden><img alt="Aperçu de la photo"><span></span></div>
+      <label>Titre de la photo<input name="title" maxlength="120" placeholder="Ex. Le public réuni à la Convocation" required></label>
+      <label>Événement
+        <select name="event" id="event-select" required>
+          <option value="">Choisir un événement</option>
+          <option>La Convocation</option><option>Conférences Influence</option><option>Génération Influence Afrique</option><option>Masterclass</option><option>Pacte Africa</option><option>Webinaires</option><option>Vie du mouvement</option><option>Le fondateur</option><option>Pensées du fondateur</option><option value="autre">Autre événement…</option>
+        </select>
+      </label>
+      <label id="other-event-field" hidden>Nom de l’événement<input name="otherEvent" maxlength="80" placeholder="Nom de l’événement"></label>
+      <label>Date de l’événement<input name="date" type="text" maxlength="30" placeholder="Ex. Décembre 2026"></label>
+      <label class="admin-check"><input name="homepage" type="checkbox"><span>Mettre aussi cette photo en avant sur la page d’accueil</span></label>
+      <button class="admin-button" type="submit">Publier la photo</button>
+    </form>
+    <p class="admin-message" id="publish-message" role="status"></p>
+    <div class="admin-list-head"><h2>Photos publiées</h2><span id="photo-count"></span></div>
+    <div id="published-list" class="admin-list"></div>
+  </section>
+</main>
+<script src="js/admin.js?v=20261204"></script>
+</body>
+</html>

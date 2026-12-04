@@ -54,3 +54,14 @@ const PHOTOS = [
   { src: "assets/photos/rmj-0309.jpg", titre: "Penser Grand #010", categorie: "Pensées du fondateur", date: "" },
   { src: "assets/photos/rmj-0310.jpg", titre: "Penser Grand #009", categorie: "Pensées du fondateur", date: "" },
 ];
+
+// Les photos publiées depuis l'espace admin sont chargées par Vercel.
+// Hors Vercel (ex. ouverture en fichier local), la galerie garde ses photos intégrées.
+if (typeof window !== "undefined" && window.location.protocol !== "file:") {
+  fetch("/api/photos", { headers: { Accept: "application/json" } })
+    .then(response => response.ok ? response.json() : null)
+    .then(items => {
+      if (Array.isArray(items)) window.dispatchEvent(new CustomEvent("rmj-photos-updated", { detail: items }));
+    })
+    .catch(() => {});
+}
