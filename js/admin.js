@@ -9,7 +9,21 @@
   const preview = document.getElementById('photo-preview');
   const eventSelect = document.getElementById('event-select');
   const otherField = document.getElementById('other-event-field');
+  const passwordInput = document.getElementById('admin-password');
+  const passwordToggle = document.getElementById('password-toggle');
   let selectedFile = null;
+
+  passwordToggle.addEventListener('click', () => {
+    const reveal = passwordInput.type === 'password';
+    passwordInput.type = reveal ? 'text' : 'password';
+    passwordToggle.setAttribute('aria-pressed', String(reveal));
+    passwordToggle.setAttribute('aria-label', reveal ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+  });
+
+  document.getElementById('forgot-password').addEventListener('click', () => {
+    const help = document.getElementById('password-help');
+    help.hidden = !help.hidden;
+  });
 
   async function api(body) {
     const response = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
