@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { secret, issueSession, hasSession, cookie, sameOrigin, reply, branchState, publish } from './_lib/admin.js';
+import { secret, issueSession, hasSession, cookie, sameOrigin, reply, branchState, publish } from '../lib/vercel-admin.js';
 
 export default async function handler(req, res) {
   if (!sameOrigin(req)) return reply(res, 403, { error: 'Origine non autorisée.' });

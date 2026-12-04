@@ -1,4 +1,4 @@
-import { branchState, reply } from './_lib/admin.js';
+import { branchState, reply } from '../lib/vercel-admin.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return reply(res, 405, { error: 'Méthode non autorisée.' });
