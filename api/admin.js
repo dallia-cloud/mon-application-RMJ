@@ -1,7 +1,7 @@
-const crypto = require('node:crypto');
-const { secret, issueSession, hasSession, cookie, sameOrigin, reply, branchState, publish } = require('./_lib/admin');
+import crypto from 'node:crypto';
+import { secret, issueSession, hasSession, cookie, sameOrigin, reply, branchState, publish } from './_lib/admin.js';
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   if (!sameOrigin(req)) return reply(res, 403, { error: 'Origine non autorisée.' });
   const body = req.body || {};
   try {

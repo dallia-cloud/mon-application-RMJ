@@ -71,4 +71,4 @@ async function publish(files, items) {
   return items;
 }
 
-module.exports = { secret, issueSession, hasSession, cookie, sameOrigin, reply, github, branchState, publish };
+export { secret, issueSession, hasSession, cookie, sameOrigin, reply, github, branchState, publish };

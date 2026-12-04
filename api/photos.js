@@ -1,6 +1,6 @@
-const { branchState, reply } = require('./_lib/admin');
+import { branchState, reply } from './_lib/admin.js';
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== 'GET') return reply(res, 405, { error: 'Méthode non autorisée.' });
   try {
     const { items } = await branchState();
