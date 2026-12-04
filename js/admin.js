@@ -27,6 +27,10 @@
 
   async function api(body) {
     const response = await fetch('/api/admin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      throw new Error(`Le service Admin n’est pas disponible (réponse ${response.status}). Ouvrez le site déployé sur Vercel et vérifiez que le dernier déploiement est terminé.`);
+    }
     const result = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(result.error || 'Une erreur est survenue.');
     return result;
