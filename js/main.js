@@ -20,7 +20,7 @@
     burger.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
     menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
     document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
-    window.addEventListener("resize", () => { if (window.innerWidth > 920) setMenu(false); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 1024) setMenu(false); });
   }
 
   /* ---------- Lien actif dans le menu ---------- */
