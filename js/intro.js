@@ -43,6 +43,15 @@
     } catch (e) { return false; }
   }
 
+  // Sur iPhone/iPad, WebGL peut être disponible sans que le shader de la carte
+  // compile correctement. Safari affiche alors le continent en noir sans lever
+  // d'exception. Le moteur canvas 2D évite ce problème.
+  function isAppleTouchDevice() {
+    const ua = navigator.userAgent || "";
+    return /iPhone|iPad|iPod/i.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+
   /* ---------- Chronologie commune (en secondes) ---------- */
   const T_SPIN = 4.6, T_DIVE = 7.0, T_OPEN = 7.6, T_REG = 8.4, T_END = 11.6;
   const SPIN_SPEED = 0.22;                                   // rad/s
@@ -481,7 +490,7 @@
       document.documentElement.style.overflow = "hidden";
       let engine = null;
       try {
-        engine = window.THREE && webglOK() ? renderer3D(ui) : await renderer2D(ui);
+        engine = window.THREE && webglOK() && !isAppleTouchDevice() ? renderer3D(ui) : await renderer2D(ui);
       } catch (e) {
         try { engine = await renderer2D(ui); }
         catch (e2) { ui.root.remove(); document.documentElement.style.overflow = ""; resolve(false); return; }
